@@ -4,8 +4,8 @@
    Organização:
    1. Variáveis CSS (Tema Claro e Tema Escuro)
    2. Reset básico e utilitários
-   3. Zona Superior Escura (Cabeçalho, Busca e Hero)
-   4. Filtros de Categoria (ícones circulares)
+   3. Primeira Tela Imersiva (Full-Bleed, Header Contínuo e Transição Sumi-e)
+   4. Introdução do Cardápio, Busca e Filtros de Categoria
    5. Grade de Pratos e Cards
    6. Banner Promocional
    7. Rodapé Editorial
@@ -15,13 +15,13 @@
 
 /* 1. VARIÁVEIS DE TEMA (LIGHT MODE PADRÃO) */
 :root {
-  /* Cores principais da marca (inspiradas nas referências) */
+  /* Cores principais da marca */
   --brand-red: #d63b2f;
   --brand-red-hover: #b92d22;
   --brand-gold: #c99738;
-  --dark-surface: #0f1115;
-  --dark-surface-2: #171a21;
-  --dark-border: rgba(255, 255, 255, 0.1);
+  --dark-surface: #0b0c0f;
+  --dark-surface-2: #15171d;
+  --dark-border: rgba(255, 255, 255, 0.12);
 
   /* Superfícies e textos do Modo Claro (papel washi) */
   --bg-body: #f9f7f4;
@@ -50,9 +50,9 @@
 
 /* VARIÁVEIS DO MODO ESCURO (ativado via data-theme="dark" no <html>) */
 html[data-theme="dark"] {
-  --bg-body: #121316;
-  --bg-card: #1c1e24;
-  --bg-elevated: #252830;
+  --bg-body: #111317;
+  --bg-card: #1b1e25;
+  --bg-elevated: #242832;
   --text-primary: #f3f4f6;
   --text-secondary: #b0b5c0;
   --text-muted: #7d8390;
@@ -124,19 +124,45 @@ a {
   color: #ffffff;
   font-weight: 700;
   font-size: 0.92rem;
-  padding: 12px 22px;
+  padding: 13px 24px;
   border-radius: var(--radius-pill);
-  transition: background-color var(--transition), transform var(--transition);
+  transition: background-color var(--transition), transform var(--transition), box-shadow var(--transition);
 }
 
 .btn-primary:hover {
   background-color: var(--brand-red-hover);
   transform: translateY(-1px);
+  box-shadow: 0 10px 24px rgba(214, 59, 47, 0.35);
 }
 
 .btn-primary svg {
   width: 18px;
   height: 18px;
+}
+
+.btn-hero {
+  padding: 14px 28px;
+  font-size: 0.95rem;
+}
+
+.btn-ghost-light {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 13px 22px;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  color: #f3f4f6;
+  font-weight: 600;
+  font-size: 0.92rem;
+  backdrop-filter: blur(6px);
+  background-color: rgba(255, 255, 255, 0.04);
+  transition: background-color var(--transition), border-color var(--transition);
+}
+
+.btn-ghost-light:hover {
+  background-color: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.45);
 }
 
 .btn-secondary {
@@ -158,18 +184,92 @@ a {
 }
 
 /* ============================================================================
-   3. ZONA SUPERIOR ESCURA (HEADER + BUSCA + HERO)
+   3. PRIMEIRA TELA IMERSIVA (FULL-BLEED, SEM DIVISÕES)
    ============================================================================ */
-.top-dark-surface {
-  background: radial-gradient(circle at 80% 20%, #23191a 0%, var(--dark-surface) 58%);
+.hero-immersive {
+  position: relative;
+  min-height: 92vh;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--dark-surface);
   color: #ffffff;
-  padding-bottom: 36px;
-  border-bottom-left-radius: 28px;
-  border-bottom-right-radius: 28px;
+  overflow: hidden;
 }
 
+/* Imagem de fundo ocupando toda a primeira tela, sem caixas ou bordas */
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.hero-bg-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 72% center;
+  transform: scale(1.02);
+}
+
+/* Degradê contínuo que funde o lado esquerdo escuro à foto à direita */
+.hero-bg-overlay {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(11, 12, 15, 0.96) 0%,
+      rgba(11, 12, 15, 0.88) 38%,
+      rgba(11, 12, 15, 0.48) 64%,
+      rgba(11, 12, 15, 0.22) 100%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(11, 12, 15, 0.65) 0%,
+      rgba(11, 12, 15, 0) 24%,
+      rgba(11, 12, 15, 0) 76%,
+      rgba(11, 12, 15, 0.82) 100%
+    );
+}
+
+/* Faixa superior ultradiscreta com endereço e status */
+.top-info-bar {
+  position: relative;
+  z-index: 2;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 9px 0;
+  font-size: 0.76rem;
+  color: rgba(255, 255, 255, 0.68);
+}
+
+.top-info-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.top-info-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: #22c55e;
+  box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.2);
+}
+
+/* Cabeçalho integrado ao fundo (sem barras ou blocos separados) */
 .site-header {
-  padding-top: 18px;
+  position: relative;
+  z-index: 2;
+  padding: 20px 0;
 }
 
 .header-inner {
@@ -177,32 +277,112 @@ a {
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  margin-bottom: 18px;
 }
 
-/* Botões de ícone do cabeçalho */
+/* Logo à esquerda */
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.brand-crest {
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+}
+
+.brand-crest.small {
+  width: 34px;
+  height: 34px;
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.08;
+}
+
+.brand-name {
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: #ffffff;
+}
+
+.brand-subtitle {
+  font-size: 0.6rem;
+  letter-spacing: 0.22em;
+  color: rgba(255, 255, 255, 0.68);
+  margin-top: 3px;
+}
+
+/* Navegação editorial no centro (oculta no celular, visível no desktop) */
+.header-nav {
+  display: none;
+  align-items: center;
+  gap: 28px;
+}
+
+.header-nav a {
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.8);
+  position: relative;
+  padding-bottom: 4px;
+  transition: color var(--transition);
+}
+
+.header-nav a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 0;
+  height: 1.5px;
+  background-color: var(--brand-red);
+  transition: width var(--transition);
+}
+
+.header-nav a:hover {
+  color: #ffffff;
+}
+
+.header-nav a:hover::after {
+  width: 100%;
+}
+
+/* Ações à direita (Tema + Pílula vermelha da Comanda) */
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
 .icon-btn {
   position: relative;
-  width: 44px;
-  height: 44px;
+  width: 40px;
+  height: 40px;
   border-radius: 50%;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   background-color: rgba(255, 255, 255, 0.08);
   color: #ffffff;
-  border: 1px solid var(--dark-border);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(6px);
   transition: background-color var(--transition), transform var(--transition);
 }
 
 .icon-btn:hover {
-  background-color: rgba(255, 255, 255, 0.16);
+  background-color: rgba(255, 255, 255, 0.18);
   transform: translateY(-1px);
 }
 
 .icon-btn svg {
-  width: 20px;
-  height: 20px;
+  width: 18px;
+  height: 18px;
 }
 
 .icon-btn.dark-icon {
@@ -222,92 +402,177 @@ html[data-theme="dark"] .icon-moon {
   display: none;
 }
 
-/* Logo centralizado */
-.brand {
+/* Botão da Comanda em destaque (inspirado no botão pílula vermelho da referência) */
+.cart-pill-btn {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  text-align: left;
-}
-
-.brand-crest {
-  width: 38px;
-  height: 38px;
-  flex-shrink: 0;
-}
-
-.brand-crest.small {
-  width: 34px;
-  height: 34px;
-}
-
-.brand-text {
-  display: flex;
-  flex-direction: column;
-  line-height: 1.1;
-}
-
-.brand-name {
-  font-family: var(--font-serif);
-  font-size: 1.35rem;
-  font-weight: 700;
-  letter-spacing: 0.16em;
-  color: #ffffff;
-}
-
-.brand-subtitle {
-  font-size: 0.64rem;
-  letter-spacing: 0.22em;
-  color: #c8ccd4;
-  margin-top: 3px;
-}
-
-/* Contador vermelho da comanda */
-.cart-badge {
-  position: absolute;
-  top: -4px;
-  right: -4px;
-  min-width: 20px;
-  height: 20px;
-  padding: 0 5px;
-  border-radius: var(--radius-pill);
+  gap: 8px;
   background-color: var(--brand-red);
   color: #ffffff;
-  font-size: 0.72rem;
+  padding: 9px 15px;
+  border-radius: var(--radius-pill);
+  font-size: 0.86rem;
+  font-weight: 700;
+  transition: background-color var(--transition), transform var(--transition);
+}
+
+.cart-pill-btn:hover {
+  background-color: var(--brand-red-hover);
+  transform: translateY(-1px);
+}
+
+.cart-pill-btn svg {
+  width: 17px;
+  height: 17px;
+}
+
+.cart-pill-label {
+  display: none;
+}
+
+.cart-pill-count {
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: var(--radius-pill);
+  background-color: rgba(0, 0, 0, 0.28);
+  color: #ffffff;
+  font-size: 0.74rem;
   font-weight: 800;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  border: 2px solid var(--dark-surface);
 }
 
-/* Barra de busca estilo pílula */
+/* Palco central do Hero: tipografia editorial respirando sobre o fundo contínuo */
+.hero-stage {
+  position: relative;
+  z-index: 2;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  padding-top: 36px;
+  padding-bottom: 108px;
+}
+
+.hero-content {
+  max-width: 540px;
+}
+
+.hero-eyebrow {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #e9756b;
+  margin-bottom: 16px;
+}
+
+.hero-title {
+  font-family: var(--font-serif);
+  font-size: clamp(2.25rem, 5.2vw, 3.85rem);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.015em;
+  color: #ffffff;
+  margin-bottom: 20px;
+}
+
+.hero-description {
+  color: rgba(243, 244, 246, 0.8);
+  font-size: clamp(0.95rem, 1.3vw, 1.06rem);
+  line-height: 1.68;
+  max-width: 46ch;
+  margin-bottom: 32px;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+}
+
+/* Transição orgânica em pincelada (sumi-e) na base da primeira tela */
+.hero-brush-edge {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  z-index: 2;
+  line-height: 0;
+  pointer-events: none;
+}
+
+.hero-brush-edge svg {
+  width: 100%;
+  height: clamp(32px, 5vw, 64px);
+  fill: var(--bg-body);
+  transition: fill var(--transition);
+}
+
+/* ============================================================================
+   4. INTRODUÇÃO DO CARDÁPIO, BUSCA E FILTROS DE CATEGORIA
+   ============================================================================ */
+.menu-intro-section {
+  padding: 44px 0 12px;
+}
+
+.menu-intro-header {
+  text-align: center;
+  max-width: 600px;
+  margin: 0 auto 24px;
+}
+
+.menu-kicker {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  color: var(--brand-red);
+  margin-bottom: 6px;
+}
+
+.section-title-lg {
+  font-family: var(--font-serif);
+  font-size: clamp(1.75rem, 3.2vw, 2.35rem);
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.menu-intro-text {
+  font-size: 0.94rem;
+  color: var(--text-secondary);
+}
+
+/* Barra de busca integrada à área do cardápio (adapta-se ao Light e Dark Mode) */
 .search-wrapper {
-  margin-bottom: 24px;
+  margin-bottom: 28px;
 }
 
 .search-box {
   position: relative;
   display: flex;
   align-items: center;
-  max-width: 680px;
+  max-width: 580px;
   margin-inline: auto;
-  background-color: rgba(255, 255, 255, 0.07);
-  border: 1px solid var(--dark-border);
+  background-color: var(--bg-card);
+  border: 1.5px solid var(--border-color);
   border-radius: var(--radius-pill);
-  padding: 0 16px;
-  transition: border-color var(--transition), background-color var(--transition);
+  padding: 0 18px;
+  box-shadow: var(--shadow-sm);
+  transition: border-color var(--transition), box-shadow var(--transition);
 }
 
 .search-box:focus-within {
   border-color: var(--brand-red);
-  background-color: rgba(255, 255, 255, 0.11);
+  box-shadow: 0 0 0 4px rgba(214, 59, 47, 0.12);
 }
 
 .search-icon {
   width: 18px;
   height: 18px;
-  color: #9ca3af;
+  color: var(--text-muted);
   flex-shrink: 0;
 }
 
@@ -317,108 +582,27 @@ html[data-theme="dark"] .icon-moon {
   border: none;
   outline: none;
   padding: 13px 12px;
-  color: #ffffff;
-  font-size: 0.95rem;
+  color: var(--text-primary);
+  font-size: 0.94rem;
 }
 
 .search-input::placeholder {
-  color: #9ca3af;
+  color: var(--text-muted);
 }
 
 .search-clear {
   width: 28px;
   height: 28px;
   border-radius: 50%;
-  background-color: rgba(255, 255, 255, 0.14);
-  color: #ffffff;
+  background-color: var(--bg-elevated);
+  color: var(--text-primary);
   font-size: 1.15rem;
   display: inline-flex;
   align-items: center;
   justify-content: center;
 }
 
-/* HERO CARD */
-.hero-card {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 24px;
-  align-items: center;
-  background: linear-gradient(135deg, #16181f 0%, #0d0f13 100%);
-  border: 1px solid var(--dark-border);
-  border-radius: var(--radius-lg);
-  overflow: hidden;
-  padding: 26px 22px;
-}
-
-.hero-eyebrow {
-  font-family: var(--font-serif);
-  font-style: italic;
-  color: #e96a60;
-  font-size: 1rem;
-  margin-bottom: 8px;
-}
-
-.hero-title {
-  font-size: clamp(1.75rem, 4vw, 2.9rem);
-  font-weight: 800;
-  line-height: 1.08;
-  letter-spacing: -0.02em;
-  margin-bottom: 14px;
-}
-
-.hero-title span {
-  color: var(--brand-red);
-}
-
-.hero-description {
-  color: #c3c7d1;
-  font-size: 0.95rem;
-  max-width: 46ch;
-  margin-bottom: 22px;
-}
-
-.hero-actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 16px;
-}
-
-.hero-status {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 0.84rem;
-  color: #cfd3dc;
-}
-
-.status-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background-color: #22c55e;
-  box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.2);
-}
-
-.hero-media {
-  border-radius: var(--radius-md);
-  overflow: hidden;
-  aspect-ratio: 16 / 10;
-}
-
-.hero-media img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-/* ============================================================================
-   4. FILTROS DE CATEGORIA (BOTÕES CIRCULARES COM ÍCONES)
-   ============================================================================ */
-.categories-section {
-  padding: 28px 0 8px;
-}
-
+/* Botões circulares de categoria */
 .category-list {
   display: flex;
   align-items: flex-start;
@@ -473,7 +657,7 @@ html[data-theme="dark"] .icon-moon {
   line-height: 1.2;
 }
 
-/* Estado ativo do filtro de categoria (inspirado na referência mobile) */
+/* Estado ativo do filtro de categoria */
 .category-btn.active {
   color: var(--brand-red);
 }
@@ -494,27 +678,21 @@ html[data-theme="dark"] .category-btn.active .category-icon-circle {
    5. GRADE DE PRATOS E CARDS
    ============================================================================ */
 .menu-section {
-  padding: 20px 0 48px;
+  padding: 14px 0 56px;
 }
 
 .section-header {
   display: flex;
-  align-items: flex-end;
+  align-items: center;
   justify-content: space-between;
   gap: 16px;
-  margin-bottom: 22px;
-}
-
-.section-title {
-  font-family: var(--font-serif);
-  font-size: clamp(1.4rem, 2.5vw, 1.85rem);
-  font-weight: 700;
+  margin-bottom: 20px;
 }
 
 .results-count {
   font-size: 0.88rem;
+  font-weight: 600;
   color: var(--text-secondary);
-  margin-top: 2px;
 }
 
 .link-btn {
@@ -725,7 +903,7 @@ html[data-theme="dark"] .category-btn.active .category-icon-circle {
    6. BANNER PROMOCIONAL ESCURO
    ============================================================================ */
 .promo-section {
-  padding-bottom: 56px;
+  padding-bottom: 64px;
 }
 
 .promo-card {
@@ -809,7 +987,7 @@ html[data-theme="dark"] .category-btn.active .category-icon-circle {
 .site-footer {
   background-color: var(--dark-surface);
   color: #e5e7eb;
-  padding-top: 48px;
+  padding-top: 52px;
 }
 
 .footer-grid {
@@ -1269,8 +1447,28 @@ html[data-theme="dark"] .category-btn.active .category-icon-circle {
   transform: translate(-50%, 0);
 }
 
+/* Mobile (< 640px): suaviza o degradê para manter legibilidade sobre a foto */
+@media (max-width: 639px) {
+  .hero-immersive {
+    min-height: 86vh;
+  }
+
+  .hero-bg-overlay {
+    background: linear-gradient(
+      180deg,
+      rgba(11, 12, 15, 0.84) 0%,
+      rgba(11, 12, 15, 0.78) 52%,
+      rgba(11, 12, 15, 0.92) 100%
+    );
+  }
+}
+
 /* Tablet (>= 640px) */
 @media (min-width: 640px) {
+  .cart-pill-label {
+    display: inline;
+  }
+
   .menu-grid {
     grid-template-columns: repeat(2, 1fr);
   }
@@ -1292,10 +1490,12 @@ html[data-theme="dark"] .category-btn.active .category-icon-circle {
 
 /* Desktop (>= 1024px) */
 @media (min-width: 1024px) {
-  .hero-card {
-    grid-template-columns: 1.05fr 1fr;
-    padding: 40px 44px;
-    gap: 36px;
+  .header-nav {
+    display: flex;
+  }
+
+  .hero-immersive {
+    min-height: 94vh;
   }
 
   .menu-grid {

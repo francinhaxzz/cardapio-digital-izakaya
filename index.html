@@ -5,15 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta
     name="description"
-    content="Cardápio digital do restaurante Izakaya — Cozinha Japonesa contemporânea. Explore entradas, sushis, sashimis, pratos quentes, bebidas e sobremesas."
+    content="Cardápio digital do restaurante Izakaya — Cozinha Japonesa contemporânea. Uma experiência gastronômica exclusiva desde o primeiro olhar."
   />
-  <title>Izakaya — Cardápio Digital | Cozinha Japonesa</title>
+  <title>Izakaya — Experiência em Cozinha Japonesa | Cardápio Digital</title>
 
   <!-- Fontes do Google: Noto Serif JP (editorial/títulos) e Plus Jakarta Sans (interface/leitura) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
     rel="stylesheet"
   />
 
@@ -22,34 +22,36 @@
 </head>
 <body>
   <!-- ======================================================================
-       ZONA SUPERIOR ESCURA (HEADER + BUSCA + HERO)
-       Inspirada no alto contraste das referências de design
+       PRIMEIRA TELA IMERSIVA (FULL-BLEED, SEM DIVISÕES)
+       Imagem de fundo integrada ao cabeçalho e ao texto editorial
        ====================================================================== -->
-  <div class="top-dark-surface">
-    <!-- Cabeçalho fixo/superior com marca, tema e comanda -->
+  <section id="topo" class="hero-immersive" aria-label="Boas-vindas ao Izakaya">
+    <!-- Imagem de fundo em tela cheia com fusão suave em degradê -->
+    <div class="hero-bg" aria-hidden="true">
+      <img
+        src="img/hero-sushi.jpg"
+        alt=""
+        class="hero-bg-img"
+      />
+      <div class="hero-bg-overlay"></div>
+    </div>
+
+    <!-- Barra superior discreta com horário e localização -->
+    <div class="top-info-bar">
+      <div class="container top-info-inner">
+        <span>Rua das Cerejeiras, 420 • Liberdade</span>
+        <span class="top-info-status">
+          <span class="status-dot" aria-hidden="true"></span>
+          Aberto hoje • 11h30 às 23h
+        </span>
+      </div>
+    </div>
+
+    <!-- Cabeçalho principal em linha única, integrado ao fundo -->
     <header class="site-header">
       <div class="container header-inner">
-        <!-- Botão de alternância entre Modo Claro e Modo Escuro -->
-        <button
-          id="theme-toggle"
-          class="icon-btn"
-          type="button"
-          aria-label="Alternar tema claro e escuro"
-          title="Alternar tema claro/escuro"
-        >
-          <!-- Ícone Sol (visível no modo escuro) -->
-          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <circle cx="12" cy="12" r="4"></circle>
-            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
-          </svg>
-          <!-- Ícone Lua (visível no modo claro) -->
-          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-          </svg>
-        </button>
-
-        <!-- Marca centralizada com emblema japonês (sol nascente + hashi) -->
-        <a href="#topo" id="topo" class="brand" aria-label="Izakaya — Início">
+        <!-- Marca à esquerda -->
+        <a href="#topo" class="brand" aria-label="Izakaya — Início">
           <span class="brand-crest" aria-hidden="true">
             <svg viewBox="0 0 40 40" fill="none">
               <circle cx="20" cy="20" r="13" fill="#D63B2F" />
@@ -63,11 +65,39 @@
           </span>
         </a>
 
-        <!-- Ações à direita: botão da Comanda com contador dinâmico -->
+        <!-- Navegação editorial central (desktop) -->
+        <nav class="header-nav" aria-label="Navegação rápida">
+          <a href="#cardapio" data-nav-category="todos">Cardápio</a>
+          <a href="#cardapio" data-nav-category="entradas">Entradas</a>
+          <a href="#cardapio" data-nav-category="sushis">Sushis</a>
+          <a href="#cardapio" data-nav-category="quentes">Quentes</a>
+          <a href="#cardapio" data-nav-category="bebidas">Bebidas</a>
+          <a href="#contato">Contato</a>
+        </nav>
+
+        <!-- Ações à direita: alternância de tema + pílula da Comanda -->
         <div class="header-actions">
           <button
+            id="theme-toggle"
+            class="icon-btn"
+            type="button"
+            aria-label="Alternar tema claro e escuro"
+            title="Alternar tema claro/escuro"
+          >
+            <!-- Ícone Sol (visível no modo escuro) -->
+            <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+            </svg>
+            <!-- Ícone Lua (visível no modo claro) -->
+            <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+          </button>
+
+          <button
             id="cart-open-btn"
-            class="icon-btn cart-btn"
+            class="cart-pill-btn"
             type="button"
             aria-label="Abrir comanda do pedido"
             title="Abrir minha comanda"
@@ -77,86 +107,94 @@
               <circle cx="20" cy="21" r="1"></circle>
               <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
             </svg>
-            <span id="cart-badge" class="cart-badge" aria-live="polite">0</span>
-          </button>
-        </div>
-      </div>
-
-      <!-- Barra de pesquisa em tempo real -->
-      <div class="container search-wrapper">
-        <div class="search-box">
-          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <circle cx="11" cy="11" r="8"></circle>
-            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-          </svg>
-          <input
-            type="search"
-            id="search-input"
-            class="search-input"
-            placeholder="Buscar sushi, lámen, salmão, bebida..."
-            aria-label="Buscar pratos por nome ou ingrediente"
-            autocomplete="off"
-          />
-          <button
-            type="button"
-            id="search-clear"
-            class="search-clear"
-            aria-label="Limpar busca"
-            hidden
-          >
-            &times;
+            <span class="cart-pill-label">Comanda</span>
+            <span id="cart-badge" class="cart-pill-count" aria-live="polite">0</span>
           </button>
         </div>
       </div>
     </header>
 
-    <!-- Seção Hero de destaque -->
-    <section class="hero-section" aria-label="Destaque do restaurante">
-      <div class="container">
-        <div class="hero-card">
-          <div class="hero-content">
-            <p class="hero-eyebrow">Experiência Izakaya</p>
-            <h1 class="hero-title">
-              FRESCO.<br />
-              AUTÊNTICO.<br />
-              <span>INESQUECÍVEL.</span>
-            </h1>
-            <p class="hero-description">
-              Ingredientes selecionados diariamente e preparo artesanal na hora. Explore nosso cardápio digital e monte sua comanda.
-            </p>
-            <div class="hero-actions">
-              <a href="#cardapio" class="btn-primary">
-                Ver Cardápio
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
-                  <line x1="5" y1="12" x2="19" y2="12"></line>
-                  <polyline points="12 5 19 12 12 19"></polyline>
-                </svg>
-              </a>
-              <span class="hero-status">
-                <span class="status-dot" aria-hidden="true"></span>
-                Aberto hoje • 11h30 às 23h
-              </span>
-            </div>
-          </div>
+    <!-- Conteúdo editorial do Hero flutuando livre sobre o fundo contínuo -->
+    <div class="container hero-stage">
+      <div class="hero-content">
+        <p class="hero-eyebrow">Alta Cozinha Japonesa • Experiência à Mesa</p>
+        <h1 class="hero-title">
+          A Arte do Sushi<br />
+          Contemporâneo
+        </h1>
+        <p class="hero-description">
+          Cortes selecionados diariamente, técnica tradicional japonesa e ingredientes frescos preparados no momento do pedido. Sua experiência no Izakaya começa aqui.
+        </p>
 
-          <div class="hero-media">
-            <img
-              src="img/hero-sushi.jpg"
-              alt="Seleção de sushis artesanais do restaurante Izakaya servidos em pedra escura"
-            />
-          </div>
+        <div class="hero-actions">
+          <a href="#cardapio" class="btn-primary btn-hero">
+            Explorar Cardápio
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </a>
+
+          <button type="button" id="hero-chef-btn" class="btn-ghost-light">
+            Sugestão do Chef
+          </button>
         </div>
       </div>
-    </section>
-  </div>
+    </div>
+
+    <!-- Transição orgânica em pincelada japonesa (sumi-e) entre o hero e o cardápio -->
+    <div class="hero-brush-edge" aria-hidden="true">
+      <svg viewBox="0 0 1440 72" preserveAspectRatio="none">
+        <path
+          d="M0,48 C68,38 118,54 190,42 C255,31 312,50 388,36 C462,22 528,46 610,38 C695,30 755,18 842,32 C924,45 995,22 1082,34 C1168,46 1240,26 1325,38 C1375,45 1412,35 1440,30 L1440,72 L0,72 Z"
+        />
+      </svg>
+    </div>
+  </section>
 
   <!-- ======================================================================
-       CONTEÚDO PRINCIPAL (CATEGORIAS + GRADE DE PRATOS + BANNER PROMO)
+       CONTEÚDO PRINCIPAL (BUSCA + CATEGORIAS + GRADE DE PRATOS + PROMO)
        ====================================================================== -->
   <main id="cardapio" class="main-content">
-    <!-- Navegação de filtros por categoria com ícones circulares -->
-    <section class="categories-section" aria-label="Filtrar por categoria">
+    <!-- Cabeçalho editorial do cardápio + barra de busca -->
+    <section class="menu-intro-section" aria-labelledby="menu-heading">
       <div class="container">
+        <div class="menu-intro-header">
+          <span class="menu-kicker">SELEÇÃO DA COZINHA</span>
+          <h2 id="menu-heading" class="section-title-lg">Nosso Cardápio</h2>
+          <p class="menu-intro-text">
+            Escolha uma categoria abaixo ou pesquise pelo prato ou ingrediente de sua preferência.
+          </p>
+        </div>
+
+        <!-- Barra de busca integrada à área do cardápio -->
+        <div class="search-wrapper">
+          <div class="search-box">
+            <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input
+              type="search"
+              id="search-input"
+              class="search-input"
+              placeholder="Buscar sushi, lámen, salmão, bebida..."
+              aria-label="Buscar pratos por nome ou ingrediente"
+              autocomplete="off"
+            />
+            <button
+              type="button"
+              id="search-clear"
+              class="search-clear"
+              aria-label="Limpar busca"
+              hidden
+            >
+              &times;
+            </button>
+          </div>
+        </div>
+
+        <!-- Navegação de filtros por categoria com ícones circulares -->
         <nav id="category-nav" class="category-list" aria-label="Categorias do cardápio">
           <!-- Botões gerados dinamicamente via JavaScript (js/script.js) -->
         </nav>
@@ -164,13 +202,10 @@
     </section>
 
     <!-- Listagem dinâmica dos pratos -->
-    <section class="menu-section" aria-labelledby="menu-heading">
+    <section class="menu-section" aria-label="Lista de pratos">
       <div class="container">
         <div class="section-header">
-          <div>
-            <h2 id="menu-heading" class="section-title">Nosso Cardápio</h2>
-            <p id="results-count" class="results-count">Mostrando 15 pratos</p>
-          </div>
+          <p id="results-count" class="results-count">Mostrando 15 pratos</p>
           <button type="button" id="reset-filters-btn" class="link-btn" hidden>
             Ver todos os pratos &rarr;
           </button>
@@ -194,7 +229,7 @@
       </div>
     </section>
 
-    <!-- Banner Promocional Escuro (inspirado na referência mobile) -->
+    <!-- Banner Promocional Escuro -->
     <section class="promo-section" aria-label="Promoção especial do almoço">
       <div class="container">
         <div class="promo-card">
@@ -233,7 +268,7 @@
   <!-- ======================================================================
        RODAPÉ EDITORIAL (HORÁRIOS, LOCALIZAÇÃO E CONTATO)
        ====================================================================== -->
-  <footer class="site-footer">
+  <footer id="contato" class="site-footer">
     <div class="container footer-grid">
       <div class="footer-brand">
         <div class="brand-inline">
@@ -250,7 +285,7 @@
           </div>
         </div>
         <p class="footer-about">
-          Tradição japonesa aliada a ingredientes frescos selecionados diariamente. Cardápio digital desenvolvido para uma experiência rápida na mesa ou no delivery.
+          Tradição japonesa aliada a ingredientes frescos selecionados diariamente. Cardápio digital desenvolvido para uma experiência exclusiva à mesa.
         </p>
       </div>
 
@@ -384,7 +419,7 @@
     </div>
   </aside>
 
-  <!-- Toast de notificação rápida (feedback ao adicionar item ou finalizar pedido) -->
+  <!-- Toast de notificação rápida -->
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
   <!-- Scripts do projeto: primeiro os dados, depois a lógica -->

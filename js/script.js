@@ -477,6 +477,21 @@ modalAddBtn.addEventListener("click", () => {
 // Botão do banner promocional (adiciona o Combinado Izakaya - id 4)
 promoAddBtn.addEventListener("click", () => addToCart(4));
 
+// Botão "Sugestão do Chef" no hero abre o modal do Combinado Izakaya (id 4)
+const heroChefBtn = document.getElementById("hero-chef-btn");
+if (heroChefBtn) {
+  heroChefBtn.addEventListener("click", () => openDishModal(4));
+}
+
+// Links de navegação no cabeçalho filtram a categoria ao rolar para o cardápio
+document.querySelectorAll("[data-nav-category]").forEach((link) => {
+  link.addEventListener("click", () => {
+    activeCategory = link.dataset.navCategory;
+    renderCategories();
+    renderMenu();
+  });
+});
+
 // Ações da Comanda Lateral
 cartOpenBtn.addEventListener("click", openCartDrawer);
 cartCloseBtn.addEventListener("click", closeCartDrawer);
