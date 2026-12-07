@@ -678,32 +678,7 @@ html[data-theme="dark"] .category-btn.active .category-icon-circle {
    5. GRADE DE PRATOS E CARDS
    ============================================================================ */
 .menu-section {
-  padding: 14px 0 56px;
-}
-
-.section-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  margin-bottom: 20px;
-}
-
-.results-count {
-  font-size: 0.88rem;
-  font-weight: 600;
-  color: var(--text-secondary);
-}
-
-.link-btn {
-  color: var(--brand-red);
-  font-weight: 700;
-  font-size: 0.88rem;
-  white-space: nowrap;
-}
-
-.link-btn:hover {
-  text-decoration: underline;
+  padding: 18px 0 56px;
 }
 
 /* Grid Mobile-First: 1 coluna no celular, 2 no tablet, 3 no desktop */
@@ -721,14 +696,13 @@ html[data-theme="dark"] .category-btn.active .category-icon-circle {
   border-radius: var(--radius-md);
   overflow: hidden;
   box-shadow: var(--shadow-sm);
-  transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+  transition: transform var(--transition), box-shadow var(--transition);
   cursor: pointer;
 }
 
 .dish-card:hover {
   transform: translateY(-4px);
   box-shadow: var(--shadow-md);
-  border-color: rgba(214, 59, 47, 0.35);
 }
 
 .dish-media {
@@ -797,11 +771,22 @@ html[data-theme="dark"] .category-btn.active .category-icon-circle {
   color: var(--text-primary);
 }
 
+.dish-desc-block {
+  flex: 1;
+  margin-bottom: 16px;
+}
+
 .dish-desc {
   font-size: 0.87rem;
   color: var(--text-secondary);
-  margin-bottom: 16px;
-  flex: 1;
+  margin-bottom: 6px;
+}
+
+.dish-portion {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-muted);
 }
 
 .dish-footer {
@@ -811,16 +796,6 @@ html[data-theme="dark"] .category-btn.active .category-icon-circle {
   gap: 12px;
   padding-top: 12px;
   border-top: 1px solid var(--border-color);
-}
-
-.dish-price-group {
-  display: flex;
-  flex-direction: column;
-}
-
-.dish-portion {
-  font-size: 0.74rem;
-  color: var(--text-muted);
 }
 
 .dish-price {

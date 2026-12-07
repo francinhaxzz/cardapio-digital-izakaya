@@ -26,9 +26,7 @@ let cart = loadCartFromStorage();
 // ----------------------------------------------------------------------------
 const categoryNav = document.getElementById("category-nav");
 const menuGrid = document.getElementById("menu-grid");
-const resultsCount = document.getElementById("results-count");
 const emptyState = document.getElementById("empty-state");
-const resetFiltersBtn = document.getElementById("reset-filters-btn");
 const emptyResetBtn = document.getElementById("empty-reset-btn");
 
 const searchInput = document.getElementById("search-input");
@@ -168,14 +166,6 @@ function getFilteredMenu() {
 /** Renderiza os cards filtrados na grade principal */
 function renderMenu() {
   const items = getFilteredMenu();
-  const isFiltered = activeCategory !== "todos" || searchQuery.trim() !== "";
-
-  // Atualiza contador de resultados e botão de limpar filtros
-  resultsCount.textContent =
-    items.length === 1
-      ? "Mostrando 1 prato"
-      : `Mostrando ${items.length} pratos`;
-  resetFiltersBtn.hidden = !isFiltered;
 
   // Caso não encontre resultados, exibe mensagem amigável
   if (items.length === 0) {
@@ -205,13 +195,13 @@ function renderMenu() {
           </div>
 
           <h3 class="dish-title">${item.nome}</h3>
-          <p class="dish-desc">${item.descricaoCurta}</p>
+          <div class="dish-desc-block">
+            <p class="dish-desc">${item.descricaoCurta}</p>
+            <span class="dish-portion">${item.porcao}</span>
+          </div>
 
           <div class="dish-footer">
-            <div class="dish-price-group">
-              <span class="dish-portion">${item.porcao}</span>
-              <strong class="dish-price">${formatCurrency(item.preco)}</strong>
-            </div>
+            <strong class="dish-price">${formatCurrency(item.preco)}</strong>
 
             <button
               type="button"
@@ -429,8 +419,7 @@ searchClearBtn.addEventListener("click", () => {
   renderMenu();
 });
 
-// Reset de filtros
-resetFiltersBtn.addEventListener("click", resetFilters);
+// Reset de filtros no estado vazio da busca
 emptyResetBtn.addEventListener("click", resetFilters);
 
 // Clique nos cards (abre modal) ou no botão '+' (adiciona direto à comanda)
