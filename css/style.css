@@ -966,7 +966,7 @@ html[data-theme="dark"] .category-btn.active .category-icon-circle {
   display: grid;
   grid-template-columns: 1fr;
   gap: 32px;
-  padding-bottom: 36px;
+  padding-bottom: 48px;
 }
 
 .brand-inline {
@@ -1023,19 +1023,6 @@ html[data-theme="dark"] .category-btn.active .category-icon-circle {
 .footer-col li strong {
   color: #f3f4f6;
   font-weight: 600;
-}
-
-.footer-bottom {
-  border-top: 1px solid var(--dark-border);
-  padding: 18px 0;
-}
-
-.footer-bottom-inner {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  font-size: 0.8rem;
-  color: #9ca3af;
 }
 
 /* ============================================================================
@@ -1452,11 +1439,6 @@ html[data-theme="dark"] .category-btn.active .category-icon-circle {
 
   .footer-grid {
     grid-template-columns: repeat(2, 1fr);
-  }
-
-  .footer-bottom-inner {
-    flex-direction: row;
-    justify-content: space-between;
   }
 }
 
