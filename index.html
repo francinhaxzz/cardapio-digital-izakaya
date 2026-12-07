@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    name="description"
+    content="Cardápio digital do restaurante Izakaya — Cozinha Japonesa contemporânea. Explore entradas, sushis, sashimis, pratos quentes, bebidas e sobremesas."
+  />
+  <title>Izakaya — Cardápio Digital | Cozinha Japonesa</title>
+
+  <!-- Fontes do Google: Noto Serif JP (editorial/títulos) e Plus Jakarta Sans (interface/leitura) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Folha de estilos principal -->
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- ======================================================================
+       ZONA SUPERIOR ESCURA (HEADER + BUSCA + HERO)
+       Inspirada no alto contraste das referências de design
+       ====================================================================== -->
+  <div class="top-dark-surface">
+    <!-- Cabeçalho fixo/superior com marca, tema e comanda -->
+    <header class="site-header">
+      <div class="container header-inner">
+        <!-- Botão de alternância entre Modo Claro e Modo Escuro -->
+        <button
+          id="theme-toggle"
+          class="icon-btn"
+          type="button"
+          aria-label="Alternar tema claro e escuro"
+          title="Alternar tema claro/escuro"
+        >
+          <!-- Ícone Sol (visível no modo escuro) -->
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <!-- Ícone Lua (visível no modo claro) -->
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+
+        <!-- Marca centralizada com emblema japonês (sol nascente + hashi) -->
+        <a href="#topo" id="topo" class="brand" aria-label="Izakaya — Início">
+          <span class="brand-crest" aria-hidden="true">
+            <svg viewBox="0 0 40 40" fill="none">
+              <circle cx="20" cy="20" r="13" fill="#D63B2F" />
+              <line x1="11" y1="27" x2="31" y2="11" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" />
+              <line x1="15" y1="30" x2="32" y2="17" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" />
+            </svg>
+          </span>
+          <span class="brand-text">
+            <span class="brand-name">IZAKAYA</span>
+            <span class="brand-subtitle">COZINHA JAPONESA</span>
+          </span>
+        </a>
+
+        <!-- Ações à direita: botão da Comanda com contador dinâmico -->
+        <div class="header-actions">
+          <button
+            id="cart-open-btn"
+            class="icon-btn cart-btn"
+            type="button"
+            aria-label="Abrir comanda do pedido"
+            title="Abrir minha comanda"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="9" cy="21" r="1"></circle>
+              <circle cx="20" cy="21" r="1"></circle>
+              <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+            </svg>
+            <span id="cart-badge" class="cart-badge" aria-live="polite">0</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Barra de pesquisa em tempo real -->
+      <div class="container search-wrapper">
+        <div class="search-box">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input
+            type="search"
+            id="search-input"
+            class="search-input"
+            placeholder="Buscar sushi, lámen, salmão, bebida..."
+            aria-label="Buscar pratos por nome ou ingrediente"
+            autocomplete="off"
+          />
+          <button
+            type="button"
+            id="search-clear"
+            class="search-clear"
+            aria-label="Limpar busca"
+            hidden
+          >
+            &times;
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Seção Hero de destaque -->
+    <section class="hero-section" aria-label="Destaque do restaurante">
+      <div class="container">
+        <div class="hero-card">
+          <div class="hero-content">
+            <p class="hero-eyebrow">Experiência Izakaya</p>
+            <h1 class="hero-title">
+              FRESCO.<br />
+              AUTÊNTICO.<br />
+              <span>INESQUECÍVEL.</span>
+            </h1>
+            <p class="hero-description">
+              Ingredientes selecionados diariamente e preparo artesanal na hora. Explore nosso cardápio digital e monte sua comanda.
+            </p>
+            <div class="hero-actions">
+              <a href="#cardapio" class="btn-primary">
+                Ver Cardápio
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                  <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+              </a>
+              <span class="hero-status">
+                <span class="status-dot" aria-hidden="true"></span>
+                Aberto hoje • 11h30 às 23h
+              </span>
+            </div>
+          </div>
+
+          <div class="hero-media">
+            <img
+              src="img/hero-sushi.jpg"
+              alt="Seleção de sushis artesanais do restaurante Izakaya servidos em pedra escura"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ======================================================================
+       CONTEÚDO PRINCIPAL (CATEGORIAS + GRADE DE PRATOS + BANNER PROMO)
+       ====================================================================== -->
+  <main id="cardapio" class="main-content">
+    <!-- Navegação de filtros por categoria com ícones circulares -->
+    <section class="categories-section" aria-label="Filtrar por categoria">
+      <div class="container">
+        <nav id="category-nav" class="category-list" aria-label="Categorias do cardápio">
+          <!-- Botões gerados dinamicamente via JavaScript (js/script.js) -->
+        </nav>
+      </div>
+    </section>
+
+    <!-- Listagem dinâmica dos pratos -->
+    <section class="menu-section" aria-labelledby="menu-heading">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 id="menu-heading" class="section-title">Nosso Cardápio</h2>
+            <p id="results-count" class="results-count">Mostrando 15 pratos</p>
+          </div>
+          <button type="button" id="reset-filters-btn" class="link-btn" hidden>
+            Ver todos os pratos &rarr;
+          </button>
+        </div>
+
+        <!-- Grade responsiva de cards -->
+        <div id="menu-grid" class="menu-grid" aria-live="polite">
+          <!-- Cards gerados dinamicamente via JavaScript -->
+        </div>
+
+        <!-- Estado vazio exibido quando a busca não encontra nenhum prato -->
+        <div id="empty-state" class="empty-state" hidden>
+          <p class="empty-state-title">Nenhum prato encontrado</p>
+          <p class="empty-state-text">
+            Não encontramos itens correspondentes à sua busca. Tente outro nome ou ingrediente.
+          </p>
+          <button type="button" id="empty-reset-btn" class="btn-primary">
+            Mostrar todo o cardápio
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Banner Promocional Escuro (inspirado na referência mobile) -->
+    <section class="promo-section" aria-label="Promoção especial do almoço">
+      <div class="container">
+        <div class="promo-card">
+          <div class="promo-content">
+            <span class="promo-kicker">ESPECIAL DO ALMOÇO</span>
+            <h2 class="promo-title">COMBINADO IZAKAYA + MISSOSHIRU</h2>
+            <p class="promo-subtitle">
+              De segunda a sexta, das 11h30 às 15h. Peça o Combinado do Chef e ganhe Missoshiru tradicional com desconto especial.
+            </p>
+            <button type="button" id="promo-add-btn" class="btn-primary">
+              Adicionar Combinado
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+                <line x1="12" y1="5" x2="12" y2="19"></line>
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+              </svg>
+            </button>
+          </div>
+
+          <div class="promo-badge" aria-label="20 por cento de desconto">
+            <strong>20%</strong>
+            <span>OFF</span>
+          </div>
+
+          <div class="promo-media">
+            <img
+              src="img/promo-almoco.jpg"
+              alt="Combinado Izakaya acompanhado de tigela de missoshiru"
+              loading="lazy"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ======================================================================
+       RODAPÉ EDITORIAL (HORÁRIOS, LOCALIZAÇÃO E CONTATO)
+       ====================================================================== -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <div class="brand-inline">
+          <span class="brand-crest small" aria-hidden="true">
+            <svg viewBox="0 0 40 40" fill="none">
+              <circle cx="20" cy="20" r="13" fill="#D63B2F" />
+              <line x1="11" y1="27" x2="31" y2="11" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" />
+              <line x1="15" y1="30" x2="32" y2="17" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" />
+            </svg>
+          </span>
+          <div>
+            <strong class="footer-logo">IZAKAYA</strong>
+            <span class="footer-tagline">Cozinha Japonesa Contemporânea</span>
+          </div>
+        </div>
+        <p class="footer-about">
+          Tradição japonesa aliada a ingredientes frescos selecionados diariamente. Cardápio digital desenvolvido para uma experiência rápida na mesa ou no delivery.
+        </p>
+      </div>
+
+      <div class="footer-col">
+        <h3>Horários de Funcionamento</h3>
+        <ul>
+          <li><span>Terça a Sexta</span><strong>11h30 – 15h | 18h30 – 23h</strong></li>
+          <li><span>Sábado e Domingo</span><strong>12h – 23h30</strong></li>
+          <li><span>Segunda-feira</span><strong>Fechado</strong></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3>Localização &amp; Contato</h3>
+        <ul>
+          <li><span>Endereço</span><strong>Rua das Cerejeiras, 420 — Liberdade</strong></li>
+          <li><span>Telefone</span><strong>(11) 3456-7890</strong></li>
+          <li><span>Instagram</span><strong>@izakaya.cozinha</strong></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="container footer-bottom-inner">
+        <p>&copy; 2026 Izakaya Cozinha Japonesa — Projeto Acadêmico de Front-End.</p>
+        <p>Desenvolvido com HTML5, CSS3 e JavaScript puro.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ======================================================================
+       MODAL DE DETALHES DO PRATO
+       ====================================================================== -->
+  <div
+    id="dish-modal"
+    class="modal-backdrop"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-title"
+    hidden
+  >
+    <div class="modal-card">
+      <button
+        type="button"
+        id="modal-close-btn"
+        class="modal-close"
+        aria-label="Fechar detalhes do prato"
+      >
+        &times;
+      </button>
+
+      <div class="modal-media">
+        <img id="modal-img" src="" alt="" />
+        <span id="modal-badge" class="dish-badge"></span>
+      </div>
+
+      <div class="modal-body">
+        <div class="modal-meta">
+          <span id="modal-category" class="modal-category"></span>
+          <span id="modal-rating" class="dish-rating"></span>
+        </div>
+
+        <h2 id="modal-title" class="modal-title"></h2>
+        <p id="modal-portion" class="modal-portion"></p>
+        <p id="modal-description" class="modal-description"></p>
+
+        <div class="modal-ingredients-box">
+          <h3>Ingredientes</h3>
+          <ul id="modal-ingredients" class="ingredients-list"></ul>
+        </div>
+
+        <div class="modal-footer">
+          <div class="modal-price-box">
+            <span>Valor unitário</span>
+            <strong id="modal-price"></strong>
+          </div>
+          <button type="button" id="modal-add-btn" class="btn-primary">
+            Adicionar à Comanda
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       GAVETA LATERAL DA COMANDA / CARRINHO
+       ====================================================================== -->
+  <div id="cart-backdrop" class="drawer-backdrop" hidden></div>
+
+  <aside
+    id="cart-drawer"
+    class="cart-drawer"
+    aria-label="Sua comanda de pedidos"
+    aria-hidden="true"
+  >
+    <div class="drawer-header">
+      <div>
+        <h2>Sua Comanda</h2>
+        <p id="drawer-subtitle">0 itens selecionados</p>
+      </div>
+      <button
+        type="button"
+        id="cart-close-btn"
+        class="icon-btn dark-icon"
+        aria-label="Fechar comanda"
+      >
+        &times;
+      </button>
+    </div>
+
+    <!-- Lista de itens da comanda -->
+    <div id="cart-items" class="drawer-body">
+      <!-- Renderizado dinamicamente via JS -->
+    </div>
+
+    <!-- Rodapé da comanda com total e ações -->
+    <div class="drawer-footer">
+      <div class="cart-summary-row">
+        <span>Total estimado</span>
+        <strong id="cart-total">R$ 0,00</strong>
+      </div>
+
+      <div class="drawer-actions">
+        <button type="button" id="cart-clear-btn" class="btn-secondary">
+          Limpar
+        </button>
+        <button type="button" id="cart-checkout-btn" class="btn-primary">
+          Finalizar Pedido
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Toast de notificação rápida (feedback ao adicionar item ou finalizar pedido) -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- Scripts do projeto: primeiro os dados, depois a lógica -->
+  <script src="js/menu-data.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>
