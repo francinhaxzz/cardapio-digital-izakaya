@@ -1,14 +1,15 @@
 # Cardápio Digital — Izakaya (Cozinha Japonesa)
 
-Projeto prático avaliativo desenvolvido para a disciplina de **Front-End** (**Atividade 02 – Desenvolvimento de cardápio digital**).
+**Atividade 02 – Desenvolvimento de cardápio digital**.
 
 ## Sobre o Projeto
 
-O **Izakaya** é um cardápio digital interativo para um restaurante fictício de culinária japonesa contemporânea, pensado com foco em experiência do usuário (UX), leitura rápida no celular (estilo cardápio via QR Code) e visual refinado no computador.
+O Izakaya é um cardápio digital interativo para um restaurante fictício de culinária japonesa contemporânea. O layout foi projetado para iniciar uma experiência gastronômica exclusiva desde a primeira tela, mantendo leitura rápida no celular e navegação refinada no computador.
 
 ## Funcionalidades Implementadas
 
-* **Catálogo completo:** 15 pratos divididos em 5 categorias (*Entradas*, *Sushis & Sashimis*, *Pratos Quentes*, *Bebidas* e *Sobremesas*), com imagens locais, descrições, avaliações, porções, badges e preços.
+* **Primeira tela imersiva:** apresentação em tela cheia com navegação rápida por seção, botão *Sugestão do Chef* e transição orgânica em estilo *sumi-e* para o cardápio.
+* **Catálogo completo:** 15 pratos divididos em 5 categorias (*Entradas*, *Sushis & Sashimis*, *Pratos Quentes*, *Bebidas* e *Sobremesas*), com fotografias locais, descrições, porções, avaliações e preços.
 * **Filtro por categorias:** botões circulares com ícones minimalistas e estado ativo destacado.
 * **Busca em tempo real:** pesquisa instantânea por nome do prato, categoria ou ingredientes.
 * **Modal de detalhes do prato:** exibe foto ampliada, descrição completa, lista de ingredientes, porção e botão de adição à comanda (fecha por botão, clique fora ou tecla `Esc`).
@@ -20,7 +21,7 @@ O **Izakaya** é um cardápio digital interativo para um restaurante fictício d
 
 * **HTML5 semântico** (`header`, `nav`, `main`, `section`, `article`, `aside`, `footer`)
 * **CSS3 puro** (Variáveis CSS, Flexbox, CSS Grid e `@media queries`)
-* **JavaScript puro (ES6+)** (manipulação do DOM, eventos e `localStorage`)
+* **JavaScript puro (ES6+)** (manipulação do DOM, delegação de eventos e `localStorage`)
 
 ## Estrutura de Pastas
 
@@ -35,10 +36,3 @@ cardapio-digital-izakaya/
 │   └── script.js       # Lógica de filtros, busca, modal, comanda e tema
 └── img/                # Fotografias locais dos pratos e banners
 ```
-
-## Como Executar
-
-Não é necessário instalar nenhuma dependência ou servidor:
-
-1. Baixe ou clone a pasta `cardapio-digital-izakaya`.
-2. Abra o arquivo `index.html` diretamente em qualquer navegador moderno (Chrome, Edge, Firefox ou Safari).
