@@ -749,34 +749,6 @@ html[data-theme="dark"] .category-btn.active .category-icon-circle {
   transform: scale(1.05);
 }
 
-/* Badges superiores no card */
-.dish-badge {
-  position: absolute;
-  top: 12px;
-  left: 12px;
-  padding: 5px 11px;
-  border-radius: var(--radius-pill);
-  font-size: 0.7rem;
-  font-weight: 800;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: #ffffff;
-  background-color: var(--brand-red);
-}
-
-.dish-badge.chef {
-  background-color: #141519;
-  border: 1px solid rgba(255, 255, 255, 0.25);
-}
-
-.dish-badge.veg {
-  background-color: #2f7d4b;
-}
-
-.dish-badge.suave {
-  background-color: #4b5563;
-}
-
 .dish-body {
   display: flex;
   flex-direction: column;

@@ -39,7 +39,6 @@ const themeToggleBtn = document.getElementById("theme-toggle");
 const dishModal = document.getElementById("dish-modal");
 const modalCloseBtn = document.getElementById("modal-close-btn");
 const modalImg = document.getElementById("modal-img");
-const modalBadge = document.getElementById("modal-badge");
 const modalCategory = document.getElementById("modal-category");
 const modalRating = document.getElementById("modal-rating");
 const modalTitle = document.getElementById("modal-title");
@@ -193,7 +192,6 @@ function renderMenu() {
       <article class="dish-card" data-dish-id="${item.id}" tabindex="0" role="button" aria-label="Ver detalhes de ${item.nome}">
         <div class="dish-media">
           <img src="${item.imagem}" alt="${item.nome}" loading="lazy" />
-          <span class="dish-badge ${item.badgeTipo}">${item.badge}</span>
         </div>
 
         <div class="dish-body">
@@ -253,8 +251,6 @@ function openDishModal(dishId) {
   selectedDishId = dish.id;
   modalImg.src = dish.imagem;
   modalImg.alt = dish.nome;
-  modalBadge.textContent = dish.badge;
-  modalBadge.className = `dish-badge ${dish.badgeTipo}`;
   modalCategory.textContent = dish.categoriaLabel;
   modalRating.innerHTML = `<span class="star" aria-hidden="true">&#9733;</span> ${dish.avaliacao.toFixed(1)} <span class="count">(${dish.avaliacoesCount} avaliações)</span>`;
   modalTitle.textContent = dish.nome;
