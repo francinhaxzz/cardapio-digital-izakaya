@@ -890,32 +890,6 @@ html[data-theme="dark"] .category-btn.active .category-icon-circle {
   margin-bottom: 20px;
 }
 
-.promo-badge {
-  width: 78px;
-  height: 78px;
-  border-radius: 50%;
-  background-color: var(--brand-red);
-  color: #ffffff;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  line-height: 1;
-  box-shadow: 0 10px 24px rgba(214, 59, 47, 0.4);
-  justify-self: start;
-}
-
-.promo-badge strong {
-  font-size: 1.35rem;
-  font-weight: 800;
-}
-
-.promo-badge span {
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-}
-
 .promo-media {
   border-radius: var(--radius-md);
   overflow: hidden;
@@ -1433,15 +1407,9 @@ html[data-theme="dark"] .category-btn.active .category-icon-circle {
   }
 
   .promo-card {
-    grid-template-columns: 1.2fr auto 1fr;
+    grid-template-columns: 1.15fr 1fr;
     padding: 36px 40px;
-    gap: 28px;
-  }
-
-  .promo-badge {
-    justify-self: center;
-    width: 92px;
-    height: 92px;
+    gap: 36px;
   }
 
   .footer-grid {
