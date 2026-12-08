@@ -80,16 +80,16 @@ function showToast(message) {
 
 // aplica o tema salvo no navegador assim que a página abre
 function initTheme() {
-  const savedTheme = localStorage.getItem("izakaya_theme") || "light";
-  document.documentElement.setAttribute("data-theme", savedTheme);
+  const savedTheme = localStorage.getItem("izakaya_theme") || "light"; // usa claro se não houver tema salvo
+  document.documentElement.setAttribute("data-theme", savedTheme); // aplica o atributo no <html>
 }
 
 // troca entre modo claro e escuro e salva a preferência
 function toggleTheme() {
-  const current = document.documentElement.getAttribute("data-theme");
-  const next = current === "dark" ? "light" : "dark";
-  document.documentElement.setAttribute("data-theme", next);
-  localStorage.setItem("izakaya_theme", next);
+  const current = document.documentElement.getAttribute("data-theme"); // lê o tema atual
+  const next = current === "dark" ? "light" : "dark"; // inverte para o outro tema
+  document.documentElement.setAttribute("data-theme", next); // atualiza o atributo no <html>
+  localStorage.setItem("izakaya_theme", next); // salva no navegador para lembrar depois
   showToast(next === "dark" ? "Modo escuro ativado" : "Modo claro ativado");
 }
 
@@ -115,12 +115,14 @@ function renderCategories() {
 
 // filtra os pratos pela categoria selecionada e pelo texto digitado na busca
 function getFilteredMenu() {
-  const normalizedQuery = searchQuery.trim().toLowerCase();
+  const normalizedQuery = searchQuery.trim().toLowerCase(); // remove espaços extras e deixa tudo em minúsculas
 
   return MENU_ITEMS.filter((item) => {
+    // verifica se o prato pertence à categoria ativa ou se "todos" está marcado
     const matchesCategory =
       activeCategory === "todos" || item.categoria === activeCategory;
 
+    // se a busca estiver vazia, retorna apenas o resultado da categoria
     if (!normalizedQuery) return matchesCategory;
 
     // junta nome, descrição, categoria e ingredientes para facilitar a busca
@@ -133,6 +135,7 @@ function getFilteredMenu() {
       .join(" ")
       .toLowerCase();
 
+    // só mantém o prato se passar na categoria e contiver o termo buscado
     return matchesCategory && searchableText.includes(normalizedQuery);
   });
 }
@@ -238,8 +241,8 @@ function closeDishModal() {
 // lê a comanda salva no localStorage (se der erro ou não existir, retorna lista vazia)
 function loadCartFromStorage() {
   try {
-    const saved = localStorage.getItem("izakaya_cart");
-    return saved ? JSON.parse(saved) : [];
+    const saved = localStorage.getItem("izakaya_cart"); // busca o texto JSON salvo no navegador
+    return saved ? JSON.parse(saved) : []; // converte de texto JSON para array de objetos
   } catch {
     return [];
   }
@@ -247,19 +250,19 @@ function loadCartFromStorage() {
 
 // salva a comanda atual no localStorage
 function saveCartToStorage() {
-  localStorage.setItem("izakaya_cart", JSON.stringify(cart));
+  localStorage.setItem("izakaya_cart", JSON.stringify(cart)); // transforma o array em texto JSON
 }
 
 // adiciona um prato na comanda ou soma +1 se ele já estiver lá
 function addToCart(dishId) {
-  const dish = MENU_ITEMS.find((item) => item.id === dishId);
+  const dish = MENU_ITEMS.find((item) => item.id === dishId); // procura o prato pelo id
   if (!dish) return;
 
-  const existing = cart.find((entry) => entry.id === dishId);
+  const existing = cart.find((entry) => entry.id === dishId); // verifica se já está na comanda
   if (existing) {
-    existing.qty += 1;
+    existing.qty += 1; // aumenta a quantidade em 1
   } else {
-    cart.push({ id: dishId, qty: 1 });
+    cart.push({ id: dishId, qty: 1 }); // adiciona o novo prato com quantidade inicial 1
   }
 
   saveCartToStorage();
@@ -269,12 +272,12 @@ function addToCart(dishId) {
 
 // aumenta ou diminui a quantidade de um item na comanda (remove se chegar a 0)
 function updateCartQty(dishId, delta) {
-  const index = cart.findIndex((entry) => entry.id === dishId);
+  const index = cart.findIndex((entry) => entry.id === dishId); // encontra a posição do item na lista
   if (index === -1) return;
 
-  cart[index].qty += delta;
+  cart[index].qty += delta; // soma +1 ou -1 na quantidade
   if (cart[index].qty <= 0) {
-    cart.splice(index, 1);
+    cart.splice(index, 1); // remove o item da lista quando chega a zero
   }
 
   saveCartToStorage();
