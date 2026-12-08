@@ -9,7 +9,7 @@
   />
   <title>Izakaya — Experiência em Cozinha Japonesa | Cardápio Digital</title>
 
-  <!-- Fontes do Google: Noto Serif JP (editorial/títulos) e Plus Jakarta Sans (interface/leitura) -->
+  <!-- fontes do Google Fonts usadas nos títulos e textos -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -17,16 +17,13 @@
     rel="stylesheet"
   />
 
-  <!-- Folha de estilos principal -->
+  <!-- arquivo CSS principal da página -->
   <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
-  <!-- ======================================================================
-       PRIMEIRA TELA IMERSIVA (FULL-BLEED, SEM DIVISÕES)
-       Imagem de fundo integrada ao cabeçalho e ao texto editorial
-       ====================================================================== -->
+  <!-- primeira tela de abertura com a foto de fundo ocupando toda a área -->
   <section id="topo" class="hero-immersive" aria-label="Boas-vindas ao Izakaya">
-    <!-- Imagem de fundo em tela cheia com fusão suave em degradê -->
+    <!-- imagem de fundo e camada escura para dar leitura ao texto -->
     <div class="hero-bg" aria-hidden="true">
       <img
         src="img/hero-sushi.jpg"
@@ -36,7 +33,7 @@
       <div class="hero-bg-overlay"></div>
     </div>
 
-    <!-- Barra superior discreta com horário e localização -->
+    <!-- faixa superior com endereço e horário de funcionamento -->
     <div class="top-info-bar">
       <div class="container top-info-inner">
         <span>Avenida Afonso Olindense, 67. Várzea</span>
@@ -47,10 +44,10 @@
       </div>
     </div>
 
-    <!-- Cabeçalho principal em linha única, integrado ao fundo -->
+    <!-- cabeçalho com logo, links das categorias, tema e comanda -->
     <header class="site-header">
       <div class="container header-inner">
-        <!-- Marca à esquerda -->
+        <!-- logo do restaurante -->
         <a href="#topo" class="brand" aria-label="Izakaya — Início">
           <span class="brand-crest" aria-hidden="true">
             <svg viewBox="0 0 40 40" fill="none">
@@ -65,7 +62,7 @@
           </span>
         </a>
 
-        <!-- Navegação editorial central (desktop) -->
+        <!-- menu de navegação rápida para as seções do cardápio -->
         <nav class="header-nav" aria-label="Navegação rápida">
           <a href="#cardapio" data-nav-category="todos">Cardápio</a>
           <a href="#cardapio" data-nav-category="entradas">Entradas</a>
@@ -75,7 +72,7 @@
           <a href="#contato">Contato</a>
         </nav>
 
-        <!-- Ações à direita: alternância de tema + pílula da Comanda -->
+        <!-- botões da direita: trocar tema e abrir a comanda -->
         <div class="header-actions">
           <button
             id="theme-toggle"
@@ -84,17 +81,18 @@
             aria-label="Alternar tema claro e escuro"
             title="Alternar tema claro/escuro"
           >
-            <!-- Ícone Sol (visível no modo escuro) -->
+            <!-- ícone do sol para voltar ao modo claro -->
             <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
               <circle cx="12" cy="12" r="4"></circle>
               <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
             </svg>
-            <!-- Ícone Lua (visível no modo claro) -->
+            <!-- ícone da lua para ativar o modo escuro -->
             <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
               <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
             </svg>
           </button>
 
+          <!-- botão que abre a gaveta da comanda e mostra a quantidade de itens -->
           <button
             id="cart-open-btn"
             class="cart-pill-btn"
@@ -114,7 +112,7 @@
       </div>
     </header>
 
-    <!-- Conteúdo editorial do Hero flutuando livre sobre o fundo contínuo -->
+    <!-- texto principal e botões de ação da primeira tela -->
     <div class="container hero-stage">
       <div class="hero-content">
         <p class="hero-eyebrow">Alta Cozinha Japonesa • Experiência à Mesa</p>
@@ -135,6 +133,7 @@
             </svg>
           </a>
 
+          <!-- abre direto o modal do Combinado Izakaya -->
           <button type="button" id="hero-chef-btn" class="btn-ghost-light">
             Sugestão do Chef
           </button>
@@ -142,7 +141,7 @@
       </div>
     </div>
 
-    <!-- Transição orgânica em pincelada japonesa (sumi-e) entre o hero e o cardápio -->
+    <!-- borda ondulada que conecta a abertura escura ao fundo do cardápio -->
     <div class="hero-brush-edge" aria-hidden="true">
       <svg viewBox="0 0 1440 72" preserveAspectRatio="none">
         <path
@@ -152,11 +151,9 @@
     </div>
   </section>
 
-  <!-- ======================================================================
-       CONTEÚDO PRINCIPAL (BUSCA + CATEGORIAS + GRADE DE PRATOS + PROMO)
-       ====================================================================== -->
+  <!-- conteúdo principal do cardápio -->
   <main id="cardapio" class="main-content">
-    <!-- Cabeçalho editorial do cardápio + barra de busca -->
+    <!-- título do cardápio, campo de busca e filtros por categoria -->
     <section class="menu-intro-section" aria-labelledby="menu-heading">
       <div class="container">
         <div class="menu-intro-header">
@@ -167,7 +164,7 @@
           </p>
         </div>
 
-        <!-- Barra de busca integrada à área do cardápio -->
+        <!-- campo de busca que filtra os pratos enquanto o usuário digita -->
         <div class="search-wrapper">
           <div class="search-box">
             <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
@@ -194,22 +191,18 @@
           </div>
         </div>
 
-        <!-- Navegação de filtros por categoria com ícones circulares -->
-        <nav id="category-nav" class="category-list" aria-label="Categorias do cardápio">
-          <!-- Botões gerados dinamicamente via JavaScript (js/script.js) -->
-        </nav>
+        <!-- botões das categorias, preenchidos pelo script.js -->
+        <nav id="category-nav" class="category-list" aria-label="Categorias do cardápio"></nav>
       </div>
     </section>
 
-    <!-- Listagem dinâmica dos pratos -->
+    <!-- área onde os cards dos pratos são exibidos -->
     <section class="menu-section" aria-label="Lista de pratos">
       <div class="container">
-        <!-- Grade responsiva de cards -->
-        <div id="menu-grid" class="menu-grid" aria-live="polite">
-          <!-- Cards gerados dinamicamente via JavaScript -->
-        </div>
+        <!-- grade preenchida dinamicamente pelo JavaScript -->
+        <div id="menu-grid" class="menu-grid" aria-live="polite"></div>
 
-        <!-- Estado vazio exibido quando a busca não encontra nenhum prato -->
+        <!-- mensagem exibida quando a busca não encontra nenhum prato -->
         <div id="empty-state" class="empty-state" hidden>
           <p class="empty-state-title">Nenhum prato encontrado</p>
           <p class="empty-state-text">
@@ -222,7 +215,7 @@
       </div>
     </section>
 
-    <!-- Banner Promocional Escuro -->
+    <!-- banner de destaque do almoço -->
     <section class="promo-section" aria-label="Promoção especial do almoço">
       <div class="container">
         <div class="promo-card">
@@ -253,9 +246,7 @@
     </section>
   </main>
 
-  <!-- ======================================================================
-       RODAPÉ EDITORIAL (HORÁRIOS, LOCALIZAÇÃO E CONTATO)
-       ====================================================================== -->
+  <!-- rodapé com informações do restaurante, horários e contato -->
   <footer id="contato" class="site-footer">
     <div class="container footer-grid">
       <div class="footer-brand">
@@ -297,9 +288,7 @@
     </div>
   </footer>
 
-  <!-- ======================================================================
-       MODAL DE DETALHES DO PRATO
-       ====================================================================== -->
+  <!-- modal que abre ao clicar em um card para mostrar os detalhes do prato -->
   <div
     id="dish-modal"
     class="modal-backdrop"
@@ -350,11 +339,10 @@
     </div>
   </div>
 
-  <!-- ======================================================================
-       GAVETA LATERAL DA COMANDA / CARRINHO
-       ====================================================================== -->
+  <!-- fundo escurecido atrás da gaveta da comanda -->
   <div id="cart-backdrop" class="drawer-backdrop" hidden></div>
 
+  <!-- gaveta lateral com os itens adicionados à comanda -->
   <aside
     id="cart-drawer"
     class="cart-drawer"
@@ -376,12 +364,10 @@
       </button>
     </div>
 
-    <!-- Lista de itens da comanda -->
-    <div id="cart-items" class="drawer-body">
-      <!-- Renderizado dinamicamente via JS -->
-    </div>
+    <!-- lista de itens escolhidos, atualizada pelo JavaScript -->
+    <div id="cart-items" class="drawer-body"></div>
 
-    <!-- Rodapé da comanda com total e ações -->
+    <!-- total do pedido e botões de limpar ou finalizar -->
     <div class="drawer-footer">
       <div class="cart-summary-row">
         <span>Total estimado</span>
@@ -399,10 +385,10 @@
     </div>
   </aside>
 
-  <!-- Toast de notificação rápida -->
+  <!-- aviso rápido que aparece na parte inferior quando uma ação é feita -->
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-  <!-- Scripts do projeto: primeiro os dados, depois a lógica -->
+  <!-- primeiro carrega a lista de pratos e depois a lógica da página -->
   <script src="js/menu-data.js"></script>
   <script src="js/script.js"></script>
 </body>

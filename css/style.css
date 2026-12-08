@@ -1,21 +1,6 @@
-/* ============================================================================
-   FOLHA DE ESTILOS — CARDÁPIO DIGITAL IZAKAYA
-   ============================================================================
-   Organização:
-   1. Variáveis CSS (Tema Claro e Tema Escuro)
-   2. Reset básico e utilitários
-   3. Primeira Tela Imersiva (Full-Bleed, Header Contínuo e Transição Sumi-e)
-   4. Introdução do Cardápio, Busca e Filtros de Categoria
-   5. Grade de Pratos e Cards
-   6. Banner Promocional
-   7. Rodapé Editorial
-   8. Modal de Detalhes e Gaveta da Comanda
-   9. Toast e Responsividade (Media Queries)
-   ============================================================================ */
-
-/* 1. VARIÁVEIS DE TEMA (LIGHT MODE PADRÃO) */
+/* variáveis de cores, fontes e tamanhos do modo claro (padrão) */
 :root {
-  /* Cores principais da marca */
+  /* cores principais da marca */
   --brand-red: #d63b2f;
   --brand-red-hover: #b92d22;
   --brand-gold: #c99738;
@@ -23,7 +8,7 @@
   --dark-surface-2: #15171d;
   --dark-border: rgba(255, 255, 255, 0.12);
 
-  /* Superfícies e textos do Modo Claro (papel washi) */
+  /* cores de fundo e texto no modo claro */
   --bg-body: #f9f7f4;
   --bg-card: #ffffff;
   --bg-elevated: #f2efe9;
@@ -32,11 +17,11 @@
   --text-muted: #848996;
   --border-color: #e6e2da;
 
-  /* Botão circular '+' dos cards */
+  /* cores do botão '+' nos cards */
   --add-btn-bg: #141519;
   --add-btn-text: #ffffff;
 
-  /* Tipografia, bordas e sombras */
+  /* fontes, arredondamentos, sombras e tempo de transição */
   --font-serif: "Noto Serif JP", Georgia, serif;
   --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
   --radius-sm: 10px;
@@ -48,7 +33,7 @@
   --transition: 0.22s ease;
 }
 
-/* VARIÁVEIS DO MODO ESCURO (ativado via data-theme="dark" no <html>) */
+/* cores sobrescritas quando o modo escuro está ativo no html */
 html[data-theme="dark"] {
   --bg-body: #111317;
   --bg-card: #1b1e25;
@@ -63,7 +48,7 @@ html[data-theme="dark"] {
   --shadow-md: 0 16px 36px rgba(0, 0, 0, 0.5);
 }
 
-/* 2. RESET BÁSICO E UTILITÁRIOS */
+/* reset básico para padronizar margens e tamanhos em todos os navegadores */
 *,
 *::before,
 *::after {
@@ -183,9 +168,7 @@ a {
   background-color: var(--border-color);
 }
 
-/* ============================================================================
-   3. PRIMEIRA TELA IMERSIVA (FULL-BLEED, SEM DIVISÕES)
-   ============================================================================ */
+/* primeira tela de abertura com foto de fundo e cabeçalho integrado */
 .hero-immersive {
   position: relative;
   min-height: 92vh;
@@ -511,9 +494,7 @@ html[data-theme="dark"] .icon-moon {
   transition: fill var(--transition);
 }
 
-/* ============================================================================
-   4. INTRODUÇÃO DO CARDÁPIO, BUSCA E FILTROS DE CATEGORIA
-   ============================================================================ */
+/* título do cardápio, barra de busca e botões de categoria */
 .menu-intro-section {
   padding: 44px 0 12px;
 }
@@ -674,9 +655,7 @@ html[data-theme="dark"] .category-btn.active .category-icon-circle {
   color: #ffffff;
 }
 
-/* ============================================================================
-   5. GRADE DE PRATOS E CARDS
-   ============================================================================ */
+/* grade responsiva e estilo dos cards de pratos */
 .menu-section {
   padding: 18px 0 56px;
 }
@@ -846,9 +825,7 @@ html[data-theme="dark"] .category-btn.active .category-icon-circle {
   margin-bottom: 20px;
 }
 
-/* ============================================================================
-   6. BANNER PROMOCIONAL ESCURO
-   ============================================================================ */
+/* banner escuro da promoção do almoço */
 .promo-section {
   padding-bottom: 64px;
 }
@@ -902,9 +879,7 @@ html[data-theme="dark"] .category-btn.active .category-icon-circle {
   object-fit: cover;
 }
 
-/* ============================================================================
-   7. RODAPÉ EDITORIAL
-   ============================================================================ */
+/* rodapé com horários, endereço e contato */
 .site-footer {
   background-color: var(--dark-surface);
   color: #e5e7eb;
@@ -974,9 +949,7 @@ html[data-theme="dark"] .category-btn.active .category-icon-circle {
   font-weight: 600;
 }
 
-/* ============================================================================
-   8. MODAL DE DETALHES E GAVETA LATERAL DA COMANDA
-   ============================================================================ */
+/* modal de detalhes do prato */
 .modal-backdrop {
   position: fixed;
   inset: 0;
@@ -1133,7 +1106,7 @@ html[data-theme="dark"] .category-btn.active .category-icon-circle {
   font-weight: 800;
 }
 
-/* GAVETA LATERAL (COMANDA) */
+/* gaveta lateral da comanda */
 .drawer-backdrop {
   position: fixed;
   inset: 0;
@@ -1328,9 +1301,7 @@ html[data-theme="dark"] .category-btn.active .category-icon-circle {
   gap: 10px;
 }
 
-/* ============================================================================
-   9. TOAST DE FEEDBACK E RESPONSIVIDADE (TABLET & DESKTOP)
-   ============================================================================ */
+/* aviso rápido na base da tela e regras de responsividade */
 .toast {
   position: fixed;
   left: 50%;

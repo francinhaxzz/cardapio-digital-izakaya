@@ -1,39 +1,24 @@
-/**
- * ============================================================================
- * LÓGICA INTERATIVA DO CARDÁPIO DIGITAL — IZAKAYA
- * ============================================================================
- * Recursos implementados:
- * 1. Renderização dinâmica das categorias (com ícones SVG) e cards dos pratos
- * 2. Filtro por categoria + busca em tempo real (nome, descrição e ingredientes)
- * 3. Modal acessível com detalhes completos do prato
- * 4. Comanda / Carrinho lateral com soma automática e persistência (localStorage)
- * 5. Alternância Light / Dark Mode com preferência salva no navegador
- */
+// variáveis que guardam o estado atual da tela
+let activeCategory = "todos"; // categoria selecionada no momento
+let searchQuery = ""; // texto digitado na barra de busca
+let selectedDishId = null; // id do prato aberto no modal
+let toastTimer = null; // temporizador do aviso na tela
 
-// ----------------------------------------------------------------------------
-// 1. ESTADO DA APLICAÇÃO
-// ----------------------------------------------------------------------------
-let activeCategory = "todos";
-let searchQuery = "";
-let selectedDishId = null;
-let toastTimer = null;
-
-// Carrega a comanda salva no localStorage (ou inicia vazia)
+// recupera os itens salvos da comanda no navegador
 let cart = loadCartFromStorage();
 
-// ----------------------------------------------------------------------------
-// 2. REFERÊNCIAS AOS ELEMENTOS DO DOM
-// ----------------------------------------------------------------------------
+// elementos principais do HTML
 const categoryNav = document.getElementById("category-nav");
 const menuGrid = document.getElementById("menu-grid");
 const emptyState = document.getElementById("empty-state");
 const emptyResetBtn = document.getElementById("empty-reset-btn");
 
+// elementos da busca e do botão de tema
 const searchInput = document.getElementById("search-input");
 const searchClearBtn = document.getElementById("search-clear");
 const themeToggleBtn = document.getElementById("theme-toggle");
 
-// Modal de detalhes
+// elementos do modal de detalhes do prato
 const dishModal = document.getElementById("dish-modal");
 const modalCloseBtn = document.getElementById("modal-close-btn");
 const modalImg = document.getElementById("modal-img");
@@ -46,7 +31,7 @@ const modalIngredients = document.getElementById("modal-ingredients");
 const modalPrice = document.getElementById("modal-price");
 const modalAddBtn = document.getElementById("modal-add-btn");
 
-// Comanda lateral (Drawer)
+// elementos da gaveta lateral da comanda
 const cartOpenBtn = document.getElementById("cart-open-btn");
 const cartCloseBtn = document.getElementById("cart-close-btn");
 const cartDrawer = document.getElementById("cart-drawer");
@@ -58,15 +43,11 @@ const cartTotalEl = document.getElementById("cart-total");
 const cartClearBtn = document.getElementById("cart-clear-btn");
 const cartCheckoutBtn = document.getElementById("cart-checkout-btn");
 
-// Banner promocional e Toast
+// botão do banner de almoço e elemento de aviso rápido
 const promoAddBtn = document.getElementById("promo-add-btn");
 const toastEl = document.getElementById("toast");
 
-// ----------------------------------------------------------------------------
-// 3. UTILITÁRIOS (FORMATAÇÃO, ÍCONES E TOAST)
-// ----------------------------------------------------------------------------
-
-/** Formata um número para moeda brasileira (ex.: 38.5 -> "R$ 38,50") */
+// formata um número para moeda brasileira (ex.: 38.5 vira R$ 38,50)
 function formatCurrency(value) {
   return value.toLocaleString("pt-BR", {
     style: "currency",
@@ -74,7 +55,7 @@ function formatCurrency(value) {
   });
 }
 
-/** Retorna o SVG minimalista correspondente a cada categoria */
+// devolve o ícone SVG correspondente ao nome de cada categoria
 function getCategoryIcon(iconName) {
   const icons = {
     grid: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>`,
@@ -87,7 +68,7 @@ function getCategoryIcon(iconName) {
   return icons[iconName] || icons.grid;
 }
 
-/** Exibe uma mensagem rápida na parte inferior da tela */
+// mostra uma mensagem rápida na parte de baixo da tela e esconde depois de 2,6s
 function showToast(message) {
   toastEl.textContent = message;
   toastEl.classList.add("show");
@@ -97,17 +78,13 @@ function showToast(message) {
   }, 2600);
 }
 
-// ----------------------------------------------------------------------------
-// 4. TEMA CLARO / ESCURO (LIGHT & DARK MODE)
-// ----------------------------------------------------------------------------
-
-/** Aplica o tema salvo no navegador ao carregar a página */
+// aplica o tema salvo no navegador assim que a página abre
 function initTheme() {
   const savedTheme = localStorage.getItem("izakaya_theme") || "light";
   document.documentElement.setAttribute("data-theme", savedTheme);
 }
 
-/** Alterna entre tema claro e escuro e salva a escolha */
+// troca entre modo claro e escuro e salva a preferência
 function toggleTheme() {
   const current = document.documentElement.getAttribute("data-theme");
   const next = current === "dark" ? "light" : "dark";
@@ -116,11 +93,7 @@ function toggleTheme() {
   showToast(next === "dark" ? "Modo escuro ativado" : "Modo claro ativado");
 }
 
-// ----------------------------------------------------------------------------
-// 5. RENDERIZAÇÃO DAS CATEGORIAS E DOS PRATOS
-// ----------------------------------------------------------------------------
-
-/** Cria os botões circulares de categoria no DOM */
+// cria os botões de categoria na tela
 function renderCategories() {
   categoryNav.innerHTML = CATEGORIES.map((cat) => {
     const isActive = cat.id === activeCategory;
@@ -140,7 +113,7 @@ function renderCategories() {
   }).join("");
 }
 
-/** Filtra os pratos considerando categoria ativa + texto da barra de busca */
+// filtra os pratos pela categoria selecionada e pelo texto digitado na busca
 function getFilteredMenu() {
   const normalizedQuery = searchQuery.trim().toLowerCase();
 
@@ -150,6 +123,7 @@ function getFilteredMenu() {
 
     if (!normalizedQuery) return matchesCategory;
 
+    // junta nome, descrição, categoria e ingredientes para facilitar a busca
     const searchableText = [
       item.nome,
       item.descricaoCurta,
@@ -163,11 +137,11 @@ function getFilteredMenu() {
   });
 }
 
-/** Renderiza os cards filtrados na grade principal */
+// monta os cards dos pratos filtrados dentro da grade
 function renderMenu() {
   const items = getFilteredMenu();
 
-  // Caso não encontre resultados, exibe mensagem amigável
+  // se nenhum prato bater com o filtro, mostra a mensagem de estado vazio
   if (items.length === 0) {
     menuGrid.innerHTML = "";
     emptyState.hidden = false;
@@ -220,7 +194,7 @@ function renderMenu() {
     .join("");
 }
 
-/** Reseta categoria e texto de busca para o estado inicial */
+// limpa a busca e volta para a categoria "Todos"
 function resetFilters() {
   activeCategory = "todos";
   searchQuery = "";
@@ -230,10 +204,7 @@ function resetFilters() {
   renderMenu();
 }
 
-// ----------------------------------------------------------------------------
-// 6. MODAL DE DETALHES DO PRATO
-// ----------------------------------------------------------------------------
-
+// preenche e abre o modal com os detalhes completos do prato clicado
 function openDishModal(dishId) {
   const dish = MENU_ITEMS.find((item) => item.id === dishId);
   if (!dish) return;
@@ -248,25 +219,23 @@ function openDishModal(dishId) {
   modalDescription.textContent = dish.descricaoCompleta;
   modalPrice.textContent = formatCurrency(dish.preco);
 
-  // Preenche a lista de ingredientes
+  // cria um item de lista para cada ingrediente do prato
   modalIngredients.innerHTML = dish.ingredientes
     .map((ing) => `<li>${ing}</li>`)
     .join("");
 
   dishModal.hidden = false;
-  document.body.style.overflow = "hidden";
+  document.body.style.overflow = "hidden"; // trava a rolagem da página enquanto o modal está aberto
 }
 
+// fecha o modal e libera a rolagem da página
 function closeDishModal() {
   dishModal.hidden = true;
   selectedDishId = null;
   document.body.style.overflow = "";
 }
 
-// ----------------------------------------------------------------------------
-// 7. COMANDA / CARRINHO DE PEDIDOS (COM LOCALSTORAGE)
-// ----------------------------------------------------------------------------
-
+// lê a comanda salva no localStorage (se der erro ou não existir, retorna lista vazia)
 function loadCartFromStorage() {
   try {
     const saved = localStorage.getItem("izakaya_cart");
@@ -276,11 +245,12 @@ function loadCartFromStorage() {
   }
 }
 
+// salva a comanda atual no localStorage
 function saveCartToStorage() {
   localStorage.setItem("izakaya_cart", JSON.stringify(cart));
 }
 
-/** Adiciona um prato à comanda (ou incrementa sua quantidade) */
+// adiciona um prato na comanda ou soma +1 se ele já estiver lá
 function addToCart(dishId) {
   const dish = MENU_ITEMS.find((item) => item.id === dishId);
   if (!dish) return;
@@ -297,7 +267,7 @@ function addToCart(dishId) {
   showToast(`${dish.nome} adicionado à comanda!`);
 }
 
-/** Altera a quantidade (+1 ou -1) ou remove o item caso chegue a zero */
+// aumenta ou diminui a quantidade de um item na comanda (remove se chegar a 0)
 function updateCartQty(dishId, delta) {
   const index = cart.findIndex((entry) => entry.id === dishId);
   if (index === -1) return;
@@ -311,20 +281,21 @@ function updateCartQty(dishId, delta) {
   renderCart();
 }
 
-/** Remove completamente um prato da comanda */
+// remove um item inteiro da comanda
 function removeFromCart(dishId) {
   cart = cart.filter((entry) => entry.id !== dishId);
   saveCartToStorage();
   renderCart();
 }
 
-/** Atualiza visualmente o badge do header, a lista de itens e o valor total */
+// atualiza o contador da comanda, a lista de itens e o valor total
 function renderCart() {
   const totalQty = cart.reduce((acc, entry) => acc + entry.qty, 0);
   cartBadge.textContent = totalQty;
   drawerSubtitle.textContent =
     totalQty === 1 ? "1 item selecionado" : `${totalQty} itens selecionados`;
 
+  // se a comanda estiver vazia, mostra o aviso
   if (cart.length === 0) {
     cartItemsContainer.innerHTML = `
       <div class="cart-empty">
@@ -338,6 +309,7 @@ function renderCart() {
 
   let totalPrice = 0;
 
+  // monta cada item da comanda e soma o subtotal no total geral
   cartItemsContainer.innerHTML = cart
     .map((entry) => {
       const dish = MENU_ITEMS.find((item) => item.id === entry.id);
@@ -373,6 +345,7 @@ function renderCart() {
   cartTotalEl.textContent = formatCurrency(totalPrice);
 }
 
+// abre a gaveta lateral da comanda
 function openCartDrawer() {
   cartBackdrop.hidden = false;
   cartDrawer.classList.add("open");
@@ -380,6 +353,7 @@ function openCartDrawer() {
   document.body.style.overflow = "hidden";
 }
 
+// fecha a gaveta lateral da comanda
 function closeCartDrawer() {
   cartDrawer.classList.remove("open");
   cartDrawer.setAttribute("aria-hidden", "true");
@@ -387,14 +361,12 @@ function closeCartDrawer() {
   document.body.style.overflow = "";
 }
 
-// ----------------------------------------------------------------------------
-// 8. EVENT LISTENERS (INTERAÇÕES DO USUÁRIO)
-// ----------------------------------------------------------------------------
+// eventos de clique e teclado da página
 
-// Troca de tema claro/escuro
+// clique no botão de tema claro/escuro
 themeToggleBtn.addEventListener("click", toggleTheme);
 
-// Seleção de categoria via delegação de eventos
+// clique nos botões de categoria para filtrar os pratos
 categoryNav.addEventListener("click", (event) => {
   const button = event.target.closest(".category-btn");
   if (!button) return;
@@ -404,13 +376,14 @@ categoryNav.addEventListener("click", (event) => {
   renderMenu();
 });
 
-// Busca em tempo real
+// filtra os pratos enquanto o usuário digita na busca
 searchInput.addEventListener("input", (event) => {
   searchQuery = event.target.value;
   searchClearBtn.hidden = searchQuery.length === 0;
   renderMenu();
 });
 
+// botão X que limpa o campo de busca
 searchClearBtn.addEventListener("click", () => {
   searchQuery = "";
   searchInput.value = "";
@@ -419,14 +392,14 @@ searchClearBtn.addEventListener("click", () => {
   renderMenu();
 });
 
-// Reset de filtros no estado vazio da busca
+// botão que aparece quando a busca não encontra nenhum prato
 emptyResetBtn.addEventListener("click", resetFilters);
 
-// Clique nos cards (abre modal) ou no botão '+' (adiciona direto à comanda)
+// clique nos cards: o botão '+' adiciona à comanda e o restante do card abre o modal
 menuGrid.addEventListener("click", (event) => {
   const addBtn = event.target.closest("[data-add-id]");
   if (addBtn) {
-    event.stopPropagation();
+    event.stopPropagation(); // evita abrir o modal ao clicar só no '+'
     addToCart(Number(addBtn.dataset.addId));
     return;
   }
@@ -437,7 +410,7 @@ menuGrid.addEventListener("click", (event) => {
   }
 });
 
-// Acessibilidade: abrir modal com Enter ou Espaço quando o card estiver focado
+// permite abrir o modal usando Enter ou Espaço quando o card estiver selecionado no teclado
 menuGrid.addEventListener("keydown", (event) => {
   if (event.key !== "Enter" && event.key !== " ") return;
   const card = event.target.closest(".dish-card");
@@ -447,7 +420,7 @@ menuGrid.addEventListener("keydown", (event) => {
   }
 });
 
-// Ações do Modal de Detalhes
+// fecha o modal no botão X, clicando fora dele, ou adiciona o prato na comanda
 modalCloseBtn.addEventListener("click", closeDishModal);
 dishModal.addEventListener("click", (event) => {
   if (event.target === dishModal) closeDishModal();
@@ -459,16 +432,16 @@ modalAddBtn.addEventListener("click", () => {
   }
 });
 
-// Botão do banner promocional (adiciona o Combinado Izakaya - id 4)
+// botão do banner promocional adiciona o Combinado Izakaya (id 4)
 promoAddBtn.addEventListener("click", () => addToCart(4));
 
-// Botão "Sugestão do Chef" no hero abre o modal do Combinado Izakaya (id 4)
+// botão "Sugestão do Chef" na primeira tela abre os detalhes do Combinado Izakaya
 const heroChefBtn = document.getElementById("hero-chef-btn");
 if (heroChefBtn) {
   heroChefBtn.addEventListener("click", () => openDishModal(4));
 }
 
-// Links de navegação no cabeçalho filtram a categoria ao rolar para o cardápio
+// links do menu no cabeçalho já filtram a categoria correspondente ao clicar
 document.querySelectorAll("[data-nav-category]").forEach((link) => {
   link.addEventListener("click", () => {
     activeCategory = link.dataset.navCategory;
@@ -477,11 +450,12 @@ document.querySelectorAll("[data-nav-category]").forEach((link) => {
   });
 });
 
-// Ações da Comanda Lateral
+// abre e fecha a gaveta da comanda
 cartOpenBtn.addEventListener("click", openCartDrawer);
 cartCloseBtn.addEventListener("click", closeCartDrawer);
 cartBackdrop.addEventListener("click", closeCartDrawer);
 
+// controla os botões de +, - e remover dentro da comanda
 cartItemsContainer.addEventListener("click", (event) => {
   const incBtn = event.target.closest("[data-inc-id]");
   if (incBtn) return updateCartQty(Number(incBtn.dataset.incId), 1);
@@ -493,6 +467,7 @@ cartItemsContainer.addEventListener("click", (event) => {
   if (removeBtn) return removeFromCart(Number(removeBtn.dataset.removeId));
 });
 
+// limpa todos os itens da comanda
 cartClearBtn.addEventListener("click", () => {
   if (cart.length === 0) return;
   cart = [];
@@ -501,6 +476,7 @@ cartClearBtn.addEventListener("click", () => {
   showToast("Comanda limpa.");
 });
 
+// simula o envio do pedido e zera a comanda
 cartCheckoutBtn.addEventListener("click", () => {
   if (cart.length === 0) {
     showToast("Adicione pelo menos um prato antes de finalizar.");
@@ -515,16 +491,14 @@ cartCheckoutBtn.addEventListener("click", () => {
   showToast(`Pedido enviado à cozinha! Total: ${totalFormatted}`);
 });
 
-// Fecha modal ou comanda ao pressionar a tecla Escape
+// fecha o modal ou a comanda ao apertar a tecla Escape
 document.addEventListener("keydown", (event) => {
   if (event.key !== "Escape") return;
   if (!dishModal.hidden) closeDishModal();
   if (cartDrawer.classList.contains("open")) closeCartDrawer();
 });
 
-// ----------------------------------------------------------------------------
-// 9. INICIALIZAÇÃO
-// ----------------------------------------------------------------------------
+// inicializa tema, categorias, pratos e comanda ao abrir a página
 initTheme();
 renderCategories();
 renderMenu();
